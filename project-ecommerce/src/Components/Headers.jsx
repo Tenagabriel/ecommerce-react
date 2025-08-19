@@ -1,6 +1,20 @@
+import { useState } from "react";
+import { useNavigate, useSearchParams } from "react-router";
 import "./header.css";
 
 function Headers({cart}) {
+const Navigate = useNavigate()
+const [searchParams] = useSearchParams();
+const searchText = searchParams.get('search')
+const [search, setSearch] = useState(searchText || '')
+
+function searchInput(event) {
+  setSearch(event.target.value)
+}
+
+function searchItem() {
+  Navigate(`/?search=${search}`)
+}
 
   let cartQuantity = 0;
    
@@ -19,9 +33,9 @@ function Headers({cart}) {
         </div>
 
         <div className="middle-section">
-          <input className="search-bar" type="text" placeholder="Search" />
+          <input className="search-bar" type="text" placeholder="Search" onChange={searchInput}/>
 
-          <button className="search-button">
+          <button className="search-button" onClick={searchItem}>
             <img className="search-icon" src="images/icons/search-icon.png" />
           </button>
         </div>
