@@ -20,17 +20,17 @@ function CartContainer({cartItem,
     setIsUpdating(false);
   }
 
-  function saveQuantity() {
+ async function saveQuantity() {
     setIsUpdating(true);
-    axios.put(`/api/cart-items/${cartItem.productId}`, {
+  await axios.put(`/api/cart-items/${cartItem.productId}`, {
         quantity: Number(inputValue)
     })
-    fetchCart();
+   await fetchCart();
   }
 
-  const deleteItem = () => {
-    axios.delete(`/api/cart-items/${cartItem.productId}`);
-    fetchCart();
+  const deleteItem = async () => {
+   await axios.delete(`/api/cart-items/${cartItem.productId}`);
+   await fetchCart();
   };
 
   return (

@@ -5,7 +5,7 @@ import Headers from "../Components/Headers";
 import { formatMoney } from "../utils/formatMoney";
 import "./orders.css";
 
-function OrdersPage() {
+function OrdersPage({cart}) {
   const [orders, setOrders] = useState([]);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ function OrdersPage() {
 
   return (
     <>
-      <Headers />
+      <Headers cart={cart}/>
 
       <div className="orders-page">
         <div className="page-title">Your Orders</div>
@@ -55,12 +55,12 @@ function OrdersPage() {
                       className="order-details-grid"
                     >
                       <div className="product-image-container">
-                        <img src={orderProduct.image} />
+                        <img src={orderProduct.product.image} />
                       </div>
 
                       <div className="product-details">
                         <div className="product-name">
-                          {orderProduct.name}
+                          {orderProduct.product.name}
                         </div>
                         <div className="product-delivery-date">
                           Arriving on: {dayjs(orderProduct.estimatedDeliveryTimeMs).format('MMMM D')}

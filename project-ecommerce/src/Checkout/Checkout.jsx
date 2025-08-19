@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import OrderSummary from "./orderSummary";
 import { formatMoney } from "../utils/formatMoney";
 import "./checkout-header.css";
@@ -7,6 +8,15 @@ import "./checkout.css";
 
 function CheckoutPage({ cart, fetchCart }) {
   const [paymentSummary, setPaymentSummary] = useState("");
+  const Navigate = useNavigate()
+
+
+   async function createOrder() {
+     await axios.post('/api/orders')
+     await fetchCart();
+    Navigate('/orders')
+   }
+
 
   useEffect(() => {
     const fetchPaySummaryData = async () => {
@@ -86,7 +96,7 @@ function CheckoutPage({ cart, fetchCart }) {
               </div>
             </div>
 
-            <button className="place-order-button button-primary">
+            <button className="place-order-button button-primary" onClick={createOrder}>
               Place your order
             </button>
           </div>
