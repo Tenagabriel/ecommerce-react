@@ -26,7 +26,7 @@ function App() {
           path="/"
           element={<HomePage cart={cart} fetchCart={fetchCart} />}
         />
-        <Route path="/checkout" element={<CheckoutPage cart={cart} />} />
+        <Route path="/checkout" element={<CheckoutPage cart={cart} fetchCart={fetchCart}/>} />
         <Route path="/orders" element={<OrdersPage />} />
         <Route path="/tracking" element={<TrackingPage />} />
       </Routes>
