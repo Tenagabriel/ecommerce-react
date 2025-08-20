@@ -2,13 +2,25 @@ import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import "./header.css";
 
-function Headers({cart}) {
+
+type HeadersProp =  {
+  cart: {
+    productId: string;
+    quantity: number;
+    deliveryOptionId: string;
+  }[];
+}
+
+
+
+
+function Headers({cart} : HeadersProp) {
 const Navigate = useNavigate()
 const [searchParams] = useSearchParams();
 const searchText = searchParams.get('search')
 const [search, setSearch] = useState(searchText || '')
 
-function searchInput(event) {
+function searchInput(event: React.ChangeEvent<HTMLInputElement>) {
   setSearch(event.target.value)
 }
 
