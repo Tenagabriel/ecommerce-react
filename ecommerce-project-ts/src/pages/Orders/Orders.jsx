@@ -1,8 +1,8 @@
 import axios from "axios";
 import dayjs from "dayjs";
 import { useEffect, useState } from "react";
-import Headers from "../../Components/Headers";
-import { formatMoney } from "../../utils/formatMoney";
+import Headers from "../../Components/Headers.tsx";
+import { formatMoney } from "../../utils/formatMoney.ts";
 import "./orders.css";
 
 function OrdersPage({cart}) {

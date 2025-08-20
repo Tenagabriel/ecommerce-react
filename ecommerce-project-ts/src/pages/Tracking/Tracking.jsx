@@ -1,4 +1,4 @@
-import Headers from '../../Components/Headers';
+import Headers from '../../Components/Headers.tsx';
 import './tracking.css'
 
 function TrackingPage() {

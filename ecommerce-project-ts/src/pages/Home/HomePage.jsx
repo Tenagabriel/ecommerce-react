@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import Headers from "../../Components/Headers";
+import Headers from "../../Components/Headers.tsx";
 import HomeProducts from "./homeProducts";
 import "./HomePage.css";
 

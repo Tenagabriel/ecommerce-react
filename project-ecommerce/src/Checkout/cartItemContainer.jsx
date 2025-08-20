@@ -2,7 +2,7 @@ import axios from "axios";
 import dayjs from "dayjs";
 import { useState } from "react";
 import DeliveryOptions from "./deliveryOptions";
-import { formatMoney } from "../utils/formatMoney";
+import { formatMoney } from "../utils/formatMoney.ts";
 
 function CartContainer({cartItem, 
     fetchCart,
