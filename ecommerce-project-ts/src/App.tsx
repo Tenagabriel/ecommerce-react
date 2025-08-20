@@ -1,40 +1,38 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Routes, Route } from "react-router";
+import axios from "axios";
+import { useEffect, useState } from "react";
+import HomePage from "./pages/Home/HomePage";
+import CheckoutPage from "./pages/Checkout/Checkout";
+import OrdersPage from "./pages/Orders/Orders";
+import TrackingPage from "./pages/Tracking/Tracking";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [cart, setCart] = useState([]);
 
-  const message: string = 'hello'
-  console.log(message);
+  const fetchCart = async () => {
+    const response = await axios.get("/api/cart-items?expand=product");
+    setCart(response.data);
+  };
+  
 
- 
+  useEffect(() => {
+    fetchCart();
+  }, []);
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <Routes>
+        <Route
+          path="/"
+          element={<HomePage cart={cart} fetchCart={fetchCart} />}
+        />
+        <Route path="/checkout" element={<CheckoutPage cart={cart} fetchCart={fetchCart}/>} />
+        <Route path="/orders" element={<OrdersPage cart={cart}/>} />
+        <Route path="/tracking" element={<TrackingPage />} />
+      </Routes>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
